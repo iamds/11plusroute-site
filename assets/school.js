@@ -603,7 +603,9 @@
       const facthtml = facts.replace(/<[^>]+>|\s/g, "") ? `<div class="cfacts">${facts}</div>` : "";
       const rows = acad.replace(/<\/div>$/, placesRow + "</div>") || `<div class="decides">${placesRow}</div>`;
       const card = `<div class="cbody${mini ? " hasmap" : ""}"><div class="cmain">${acad ? rows : `<div class="decides">${placesRow}</div>`}${facthtml}${det}</div>${mini}</div>`;
-      return { attrs: farMi != null && byDistance(c) ? ` data-far="${farMi}" data-faryr="${esc(farYr)}"` : "", c, cat, conds, qchip: "", card, title, noLabel, id: "p-" + String(c.priority).replace(/[^\w-]/g, "_"), special: !!SPECIAL[c.category] };
+      const PPT = ["pupil_premium", "free_school_meals", "service_premium"];
+      const isPP = (c.conditions || []).some(k => PPT.includes(k.type) || (k.type === "any_of" && (k.conditions || []).length && k.conditions.every(x => PPT.includes(x.type))));
+      return { attrs: (farMi != null && byDistance(c) ? ` data-far="${farMi}" data-faryr="${esc(farYr)}"` : "") + (isPP ? ` data-pp="1"` : ""), c, cat, conds, qchip: "", card, title, noLabel, id: "p-" + String(c.priority).replace(/[^\w-]/g, "_"), special: !!SPECIAL[c.category] };
     });
     const gcls = () => "", gattr = () => "", gseg = () => "";
     let i = 0;
@@ -946,6 +948,7 @@
       ${rows.map(b => `<tr><td>${critLabel(b)}</td><td class="num">${num(b.offers)}</td><td class="num">${b.last_distance_miles != null ? b.last_distance_miles + " mi" : ""}</td><td class="num">${num(b.last_score)}</td></tr>`).join("")}
       </tbody></table>` : ""}
       ${r.last_offered?.description ? `<p class="small">${esc(r.last_offered.description)}</p>` : ""}
+      ${afterOfferDay(r)}
 
 `;
     }).join("");
@@ -997,6 +1000,58 @@
       </tbody></table></div>
       ${st.some(r => r.extra && Object.keys(r.extra).length) ? `<details class="small"><summary>More figures</summary>${st.filter(r => r.extra).map(r => `<p><b>${esc(r.entry_year || r.year)}:</b> ${Object.entries(r.extra).map(([k, v]) => `${esc(k.replace(/_/g, " "))}: ${esc(typeof v === "object" ? JSON.stringify(v) : v)}`).join(" · ")}</p>`).join("")}</details>` : ""}
 `;
+  }
+  function afterOfferDay(r) {
+    const x = r.after_offer_day;
+    return x && x.description ? `<p class="small"><b>After offer day${x.as_of ? ` (to ${fmtDate(x.as_of)})` : ""}:</b> ${esc(x.description)}</p>` : "";
+  }
+  function dfeHtml() {
+    const d = s._dfe;
+    if (!d || !(d.years || []).length) return "";
+    const rows = d.years.slice(0, 10);
+    const ratio = r => r.times_named && r.offers ? (r.times_named / r.offers).toFixed(1) : "";
+    return `<h3>Applications and offers by year</h3>
+      <p class="small">How many council application forms named the school (at any preference), how many named it first, and how many offers it made on offer day.${d.note ? " " + esc(d.note) : ""}</p>
+      <div class="table-wrap"><table class="alloc-table"><thead><tr><th>Entry</th><th class="num">Named on forms</th><th class="num">Named first</th><th class="num">Offers</th><th class="num">Named per offer</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${esc(r.entry_year.slice(0, 4))}</td><td class="num">${num(r.times_named)}</td><td class="num">${num(r.first_preferences)}</td><td class="num">${num(r.offers)}</td><td class="num">${ratio(r)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+  function nextYearHtml() {
+    const TODAY = new Date().toISOString().slice(0, 10);
+    const notes = [...new Set((a.stages || []).filter(st => st.kind !== "aptitude").map(st => st.provider_note || ""))];
+    const provChange = notes.length === 1 && /^Changing to /.test(notes[0]) ? notes[0] : "";
+    const ny = y.next_year || (provChange ? { entry_year: "", policy_status: "not_published", dates: [], changes: [] } : null);
+    if (!ny) return "";
+    const m = /^Changing to (.+?) (?:from|for) /.exec(provChange);
+    const provName = m ? m[1] : "";
+    const changes = [...(ny.changes || [])];
+    if (provChange && !changes.some(c => provName && c.toLowerCase().includes(provName.toLowerCase().split(" ")[0]))) changes.unshift(`Test provider: ${provChange.replace(/^Changing to/, "changing to")}`);
+    const yr = String(ny.entry_year || "").slice(0, 4) || String(+String(p.entry_year || "").slice(0, 4) + 1);
+    const span = d => {
+      if (!d.to || d.to === d.date) return fmtDate(d.date);
+      const a = fmtDate(d.date).split(" "), b = fmtDate(d.to).split(" ");
+      return a.slice(1).join(" ") === b.slice(1).join(" ") ? `${a[0]} to ${b.join(" ")}` : a[2] === b[2] ? `${a[0]} ${a[1]} to ${b.join(" ")}` : `${a.join(" ")} to ${b.join(" ")}`;
+    };
+    const status = ny.policy_status === "determined" ? `The admissions policy for September ${yr} entry is final.${ny.policy_url ? ` <a href="${esc(ny.policy_url)}" rel="noopener">Read it</a>.` : ""}`
+      : ny.policy_status === "consultation" ? `The school has a draft admissions policy for September ${yr} entry${ny.consultation_ends ? (ny.consultation_ends < TODAY ? `. The consultation closed on ${fmtDate(ny.consultation_ends)}` : `, open for consultation until ${fmtDate(ny.consultation_ends)}`) : ""}.${ny.policy_url ? ` <a href="${esc(ny.policy_url)}" rel="noopener">Read the draft</a>.` : ""}`
+      : ny.policy_url ? `The school has published admission arrangements for September ${yr} entry. <a href="${esc(ny.policy_url)}" rel="noopener">Read them</a>.` : "";
+    const dates = (ny.dates || []).length ? `<ul class="nydates">${ny.dates.map(d => `<li><b>${span(d)}</b> ${esc(d.event)}${d.expected ? ` <span class="muted">(expected)</span>` : ""}</li>`).join("")}</ul>` : "";
+    const ch = changes.length ? `<h3>${ny.policy_status === "consultation" ? "Changes in the draft" : "What changes"}</h3><ul>${changes.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : "";
+    if (!status && !dates && !ch) return "";
+    return `<section class="card nextyear" id="next-year"><h2>September ${esc(yr)} entry${linkBtn("next-year")}</h2>
+      <p class="small">This page describes September ${esc(String(p.entry_year || "").slice(0, 4))} entry. This is what is known so far for the following year.</p>
+      ${status ? `<p>${status}</p>` : ""}${dates}${ch}</section>`;
+  }
+  function nearbyHtml() {
+    const n = s._nearby || [];
+    if (!n.length) return "";
+    return `<div class="table-wrap"><table class="alloc-table"><thead><tr><th>School</th><th class="num">Miles</th><th>Year 7</th><th>Test</th></tr></thead><tbody>
+      ${n.map(x => `<tr><td><a href="${esc(x.slug)}.html">${esc(x.name)}</a><div class="small muted">${esc(x.town || "")}${x.selection && x.selection !== "grammar" ? " · partially selective" : ""}</div></td><td class="num">${x.miles}</td><td>${esc(x.gender || "")}</td><td class="small">${esc(x.test || "")}</td></tr>`).join("")}
+      </tbody></table></div><p class="small muted">Straight-line distance between the schools.</p>`;
+  }
+  function faqHtml() {
+    const q = s._faq || [];
+    return q.length ? q.map(x => `<h3 class="faq-q">${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("") : "";
   }
   function routesHtml() {
     const r = y.additional_routes || [];
@@ -1074,7 +1129,8 @@
       <p class="facts">
         <span>${esc(s.town)}</span><span class="g g-${s.gender}">${window.GS.GENDER[s.gender]}</span>
         ${s.selection && s.selection !== "grammar" ? `<span class="ptype">${s.selection === "aptitude_only" ? "Aptitude places" : "Partially selective"}</span>` : `<span>Grammar school</span>`}
-        ${s.attainment8 != null ? `<span>Attainment 8: <b>${s.attainment8}</b></span>` : ""}
+        ${s._ks4 && s._ks4.attainment8 != null ? `<span>Attainment 8: <b>${s._ks4.attainment8}</b></span>` : s.attainment8 != null ? `<span>Attainment 8: <b>${s.attainment8}</b></span>` : ""}
+        ${s._ks4 && s._ks4.pct_grade5_eng_maths != null ? `<span>Grade 5+ in English and maths: <b>${s._ks4.pct_grade5_eng_maths}%</b></span>` : ""}
         ${s.religious_character ? `<span>${esc(s.religious_character)}</span>` : ""}
       </p>
       ${checkedLine()}
@@ -1083,6 +1139,8 @@
     </header>
 
     ${facts.length ? `<dl class="keybar">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}
+
+    ${nextYearHtml()}
 
     <section class="flow">
       <h2>How to get a place</h2>
@@ -1103,13 +1161,15 @@
         ["Attempts", esc(a.attempts || "")], ["Access arrangements", esc(a.access_arrangements || "")], ["Missing the test", esc(a.missed_test || "")],
         ["Results", (a.stages || []).filter(x => x.results).map(x => `<b>${esc(x.name)}:</b> ${esc(x.results)}`).join("<br>")],
         ["Before the council deadline", esc(y.outcomes_before_caf || "")]]))}
-      ${fold("allocations", "How many got in", trendHtml() + allocationsHtml() + statsHtml())}
+      ${fold("allocations", "How many got in", trendHtml() + allocationsHtml() + statsHtml() + dfeHtml())}
       ${fold("areas", "Priority areas", areasHtml() && areaMapHolder() + areasHtml())}
       ${fold("distance", "Distance and tie-breaks", tie + dl([["Method", esc(y.distance?.method?.replace("_", " ") || "")], ["From", esc(y.distance?.from || "")],
         ["To", esc(y.distance?.to || "")], ["Measured by", esc(y.distance?.system || "")], ["Home address", esc(y.distance?.home_address_rule || "")], ["Address date", addressLine().replace(/^<div class="addr"><b>Address date:<\/b> /, "").replace(/<\/div>$/, "")]]))}
       ${fold("waiting", "Waiting list and late applications", dl([["Waiting list", esc(y.waiting_list || "")], ["Late applications", esc(y.late_applications || "")]]))}
       ${fold("routes", "Other ways in", routesHtml())}
       ${fold("good", "Good to know", (y.good_to_know || []).length ? `<ul>${y.good_to_know.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "")}
+      ${fold("nearby", "Other selective schools nearby", nearbyHtml())}
+      ${fold("faq", "Questions and answers", faqHtml())}
     </div>
     <p class="muted small disclaimer">${p.url ? `<a href="${esc(p.url)}" rel="noopener">Read the school's admissions policy</a> · ` : ""}${s.website ? `<a href="${esc(s.website)}" rel="noopener">School website</a> · ` : ""}This page is a summary: always check with the school before applying.${s._report ? ` · <a href="${esc(s._report)}" rel="noopener">Spotted a mistake? Tell us</a>` : ""}</p>
   `;
@@ -1221,10 +1281,14 @@
         // unknown: say nothing (the map and area details are on the page)
       });
       // a card whose own area condition you meet (or don't) says so loudly
+      const pp = ppYes();
       out.querySelectorAll(".stop.crit").forEach(li => {
         li.classList.remove("for-you", "not-you");
         const old = li.querySelector(".youbanner"); if (old) old.remove();
-        if (!r) return;
+        if (!r) {
+          if (pp && li.dataset.pp) { li.classList.add("for-you"); const b = document.createElement("div"); b.className = "youbanner"; b.textContent = "✓ Your child gets Pupil Premium"; const main = li.querySelector(".main"); main.insertBefore(b, main.firstChild); }
+          return;
+        }
         const tops = [...li.querySelectorAll('.you[data-top]')];
         // an area that is one side of an "or" settles it when you're inside; outside, the other route may still apply
         const orYes = [...li.querySelectorAll('.you[data-or]')].some(t => t.classList.contains("yes"));
@@ -1240,6 +1304,7 @@
           if (r.miles <= far) { cls = "for-you"; txt = `${areaKnown ? "✓ You're in this area, and" : "✓"} ${d} from ${home_pc}: closer than last year's furthest offer (${far} mi in ${li.dataset.faryr})`; }
           else { cls = "not-you"; txt = `${areaKnown ? "You're in this area, but" : "✗"} ${d} from ${home_pc}: further than last year's furthest offer (${far} mi in ${li.dataset.faryr})`; }
         } else if (areaKnown) { cls = "for-you"; txt = `✓ You're in this area (${home_pc})`; }
+        if (pp && li.dataset.pp && cls !== "not-you") { cls = "for-you"; txt = txt ? txt + " · Pupil Premium" : "✓ Your child gets Pupil Premium"; }
         if (!cls) return;
         li.classList.add(cls);
         const b = document.createElement("div"); b.className = "youbanner";
@@ -1248,7 +1313,14 @@
       });
       sizeMaps();
     }
-    let home_pc = "", home_place = false;
+    let home_pc = "", home_place = false, lastR = null;
+    const hasPP = !!out.querySelector('.stop.crit[data-pp]');
+    function ppYes() { try { return hasPP && localStorage.getItem("gs-pp") === "1"; } catch (e) { return false; } }
+    const ppBox = () => hasPP ? `<label class="small ppopt"><input type="checkbox" id="nm-pp"${ppYes() ? " checked" : ""}> My child gets Pupil Premium</label>` : "";
+    function wirePP() {
+      const cb = holder.querySelector("#nm-pp"); if (!cb) return;
+      cb.onchange = () => { try { localStorage.setItem("gs-pp", cb.checked ? "1" : "0"); } catch (e) {} markStations(lastR); };
+    }
     function show(home) {
       const r = home ? G.assess(s._geo, home) : null;
       // where the council's own boundary is drawn, use it to say in or out (unless the postcode is too close to the line to tell)
@@ -1263,7 +1335,7 @@
         const def = (y.areas || []).find(x => x.id === ar.id), par = def && def.within && r.areas.find(x => x.id === def.within);
         if (ar.status === "unknown" && par && par.status === "out") ar.status = "out";
       });
-      home_pc = home ? home.postcode : ""; home_place = !!(home && home.place);
+      home_pc = home ? home.postcode : ""; home_place = !!(home && home.place); lastR = r;
       markStations(r);
       setAreaMapHome(home);
       const pcq = home ? "?pc=" + encodeURIComponent(home.postcode).replace(/%20/g, "+") : "";
@@ -1271,13 +1343,15 @@
       const back = out.querySelector(".crumbs a"); if (back) back.href = "../index.html" + pcq;
       if (r) {
         holder.innerHTML = `<div class="nm-res"><span class="nm-dist"><b>${r.miles.toFixed(1)} miles</b> from ${esc(home.postcode)}${home.place ? " town centre" : ""} <span class="muted small">(straight line${home.place ? "; enter a full postcode to check priority areas" : ""})</span></span>
-          <span class="gchips">${G.statusChips(r, esc)}</span> <button type="button" class="linkbtn small" id="nm-change">Change postcode</button></div>`;
+          <span class="gchips">${G.statusChips(r, esc)}</span> <button type="button" class="linkbtn small" id="nm-change">Change postcode</button>${ppBox()}</div>`;
         holder.querySelector("#nm-change").onclick = () => show(null);
+        wirePP();
       } else {
         holder.innerHTML = `<form class="nm-form"><label for="nm-pc">How far are you from this school?</label>
           <input id="nm-pc" autocomplete="postal-code" placeholder="Postcode or town" value="${home ? esc(home.postcode) : ""}"><button class="btn-primary" type="submit">Check</button>
-          <span class="small err" role="alert"></span></form>`;
+          <span class="small err" role="alert"></span>${ppBox()}</form>`;
         G.addLocateButton(holder.querySelector("#nm-pc"), holder.querySelector("form"), holder.querySelector(".err"));
+        wirePP();
         holder.querySelector("form").onsubmit = async e => {
           e.preventDefault(); const err = holder.querySelector(".err"); err.textContent = "";
           try { const h = await G.lookupPostcode(holder.querySelector("#nm-pc").value, [G0]); G.saveHome(h); show(h); } catch (x) { err.textContent = x.message; }

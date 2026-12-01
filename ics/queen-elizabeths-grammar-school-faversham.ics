@@ -1,0 +1,203 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//11plusroute//admissions//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Queen Elizabeth's Grammar School admissions
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-048371a3aa36@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260602
+SUMMARY:Queen Elizabeth's Grammar School: Kent Test registration opens (KTA
+ F online at kent.gov.uk/ola)
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-4449d0dc7157@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260702
+SUMMARY:Queen Elizabeth's Grammar School: Kent Test registration closes\; d
+ eadline for schools to request special arrangements
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-dc367874cd3e@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20260721
+DTEND;VALUE=DATE:20260722
+SUMMARY:Queen Elizabeth's Grammar School: Late paper KTAF deadline (childre
+ n at KCC primary schools only)
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-f7e2cb2f52bb@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20260901
+DTEND;VALUE=DATE:20260902
+SUMMARY:Queen Elizabeth's Grammar School: Secondary applications open
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-ab2da8706ba3@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20260911
+SUMMARY:Queen Elizabeth's Grammar School: Kent Test for children at Kent pr
+ imary schools
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-05d62c71d2db@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+SUMMARY:Queen Elizabeth's Grammar School: Kent Test at test centres for chi
+ ldren not at Kent schools (weekend of 12/13 September)
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-f6ead72ae2d4@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261009
+SUMMARY:Queen Elizabeth's Grammar School: School open morning (also Tuesday
+  13 October\; open evening Thursday 15 October)
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-430271fea67e@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:Queen Elizabeth's Grammar School: Kent Test assessment decisions se
+ nt (after 4pm)
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-9fbbbdd37152@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+SUMMARY:Queen Elizabeth's Grammar School: Secondary application (SCAF) dead
+ line for Kent residents (midnight)
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-995de5ee548d@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Queen Elizabeth's Grammar School: Last day to change your applicati
+ on details in time for offer day
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-e66f0502bb93@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Queen Elizabeth's Grammar School: National Offer Day (emails after 
+ 4pm)
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-0c61eb2dde83@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Queen Elizabeth's Grammar School: Accept/decline the offer\; deadli
+ ne for waiting-list requests and late applications in KCC's reallocation
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-32f76fbd9c71@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:Queen Elizabeth's Grammar School: Lodge appeals by this date to be 
+ heard before September
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:queen-elizabeths-grammar-school-faversham-07657d7a5e83@www.11plusadmiss
+ ions.co.uk
+DTSTAMP:20261201T223654Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Queen Elizabeth's Grammar School: Kent Reallocation Day: places tha
+ t have come free are offered from waiting lists
+DESCRIPTION:Admissions details: https://www.11plusadmissions.co.uk/schools/
+ queen-elizabeths-grammar-school-faversham.html
+URL:https://www.11plusadmissions.co.uk/schools/queen-elizabeths-grammar-sch
+ ool-faversham.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

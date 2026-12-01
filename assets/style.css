@@ -830,3 +830,15 @@ section.open-panel .fold-body { padding: 0 20px 20px; }
 .rgate::after { content: "▼"; position: absolute; left: -8.5px; bottom: -9px; font-size: .7rem; color: var(--gold); }
 .rgate::after { content: none; }
 .rgate + .round { margin-top: 0; }
+
+/* next year's round */
+.nextyear { border-left: 4px solid var(--gold); margin: 14px 0; }
+.nextyear h2 { margin-top: 0; }
+.nextyear h3 { font-size: 1rem; margin: 12px 0 4px; }
+.nydates { list-style: none; padding: 0; margin: 8px 0; }
+.nydates li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.nydates li:last-child { border-bottom: 0; }
+.nydates b { display: inline-block; min-width: 13em; }
+@media (max-width: 560px) { .nydates b { display: block; min-width: 0; } }
+h3.faq-q { font-size: 1rem; margin: 14px 0 2px; }
+.ppopt { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; white-space: nowrap; }
