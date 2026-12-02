@@ -8,7 +8,7 @@ X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-8396e3736443@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
 SUMMARY:St Joseph's College: Online registration for the entrance test open
@@ -22,7 +22,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-1f07b81bf658@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20260902
 DTEND;VALUE=DATE:20260903
 SUMMARY:St Joseph's College: Entrance test registration deadline
@@ -35,7 +35,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-465f0cc8ef75@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20260915
 DTEND;VALUE=DATE:20260916
 SUMMARY:St Joseph's College: Entrance test (15\, 16 or 17 September)
@@ -48,7 +48,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-509291f6fb35@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20261003
 DTEND;VALUE=DATE:20261004
 SUMMARY:St Joseph's College: Last day for late test registrations (from 19 
@@ -62,7 +62,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-6a295570f881@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20261013
 DTEND;VALUE=DATE:20261014
 SUMMARY:St Joseph's College: Parents told whether their child reached 105
@@ -75,7 +75,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-ec5ada1f227d@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20261031
 DTEND;VALUE=DATE:20261101
 SUMMARY:St Joseph's College: Council application and the college's online s
@@ -89,7 +89,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-a971c9d5247a@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
 SUMMARY:St Joseph's College: Last day for baptism certificates and Certific
@@ -103,7 +103,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-josephs-college-stoke-on-trent-b6c34c92fe76@www.11plusadmissions.co.
  uk
-DTSTAMP:20261202T223145Z
+DTSTAMP:20261202T224641Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:St Joseph's College: National Offer Day
